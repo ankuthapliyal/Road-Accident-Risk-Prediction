@@ -20,6 +20,7 @@ The system provides a user-friendly web interface developed using Flask, HTML, C
 - Develop an interactive web-based prediction dashboard.
 - Display prediction results and class score distribution.
 
+
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
@@ -33,7 +34,6 @@ The system provides a user-friendly web interface developed using Flask, HTML, C
 | Seaborn | Statistical Visualization |
 | HTML | Frontend Structure |
 | CSS | Frontend Styling |
-| JavaScript | Frontend Interactivity |
 | Joblib | Model Saving and Loading |
 
 ## 🤖 Machine Learning Algorithms
@@ -145,8 +145,6 @@ Road-Accident-Risk-Prediction/
 │
 ├── static/
 │   ├── css/
-│   ├── js/
-│   └── images/
 │
 ├── screenshots/
 │   ├── dashboard.png
