@@ -1,55 +1,86 @@
 # 🚗 Road Accident Risk Prediction System
 
-A Machine Learning-based Road Accident Risk Prediction System developed using Python and Streamlit. This project analyzes road accident data and predicts accident severity using different Machine Learning algorithms.
+A Machine Learning-based Road Accident Risk Prediction System developed using Python, Flask, and Scikit-learn. This project analyzes historical road accident data and predicts accident severity through an interactive web-based dashboard.
 
 ## 📌 Project Overview
 
-Road accidents are a major concern worldwide. This project aims to analyze historical road accident data and predict the severity of accidents using Machine Learning techniques.
+Road accidents are one of the major concerns affecting public safety. Their severity depends on several factors, including road conditions, environmental conditions, vehicle-related factors, and other accident-related information.
 
-The system provides an interactive web interface where users can enter accident-related information and get a predicted accident severity.
+This project uses Machine Learning classification algorithms to analyze accident data and predict the possible severity of road accidents.
 
-## 🎯 Objectives
+The system provides a user-friendly web interface developed using Flask, HTML, CSS, and JavaScript, where users can enter accident-related information and receive prediction results.
+
+## 🎯 Project Objectives
 
 - Analyze historical road accident data.
 - Perform data cleaning and preprocessing.
-- Explore accident patterns and trends.
+- Identify patterns and trends in accident data.
 - Apply Machine Learning classification algorithms.
-- Predict accident severity.
-- Display prediction results through an interactive dashboard.
+- Predict road accident severity.
+- Develop an interactive web-based prediction dashboard.
+- Display prediction results and class score distribution.
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Python | Programming Language |
+| Python | Backend Programming |
+| Flask | Web Application Framework |
 | Pandas | Data Manipulation |
-| NumPy | Numerical Operations |
+| NumPy | Numerical Computing |
+| Scikit-learn | Machine Learning |
 | Matplotlib | Data Visualization |
 | Seaborn | Statistical Visualization |
-| Scikit-learn | Machine Learning |
-| Streamlit | Web Application |
+| HTML | Frontend Structure |
+| CSS | Frontend Styling |
+| JavaScript | Frontend Interactivity |
 | Joblib | Model Saving and Loading |
 
 ## 🤖 Machine Learning Algorithms
 
-The following algorithms were implemented and evaluated:
+The following Machine Learning algorithms were implemented and evaluated:
 
-- Logistic Regression
-- Decision Tree Classifier
-- Random Forest Classifier
-- K-Nearest Neighbors (KNN)
-- Support Vector Machine (SVM)
+1. Logistic Regression
+2. Decision Tree Classifier
+3. Random Forest Classifier
+4. K-Nearest Neighbors (KNN)
+5. Support Vector Machine (SVM)
 
-Model performance was evaluated using classification metrics such as:
+### Model Evaluation Metrics
+
+Models were evaluated using the following performance metrics:
 
 - Accuracy
 - Precision
 - Recall
 - F1-Score
-- Confusion Matrix
 - Balanced Accuracy
+- Confusion Matrix
+
+## 📊 Dataset Information
+
+The project uses historical road accident data for training and evaluation.
+
+### Dataset Statistics
+
+| Description | Records |
+|---|---:|
+| Original Dataset | 8,116 |
+| Duplicate Records Identified | 4,063 |
+| Cleaned Dataset | 4,053 |
+
+### Target Variable: Accident Severity
+
+The system predicts four accident severity categories:
+
+1. Fatal
+2. Grievous Injury
+3. Minor Injury
+4. No Injury
 
 ## 🔄 Project Workflow
+
+The project follows these steps:
 
 1. Data Collection
 2. Data Cleaning
@@ -57,34 +88,39 @@ Model performance was evaluated using classification metrics such as:
 4. Data Preprocessing
 5. Feature Engineering
 6. Train-Test Split
-7. Model Training
-8. Model Evaluation
+7. Machine Learning Model Training
+8. Model Evaluation and Comparison
 9. Model Selection
-10. Streamlit Web Application Development
-
-## 📊 Dataset Information
-
-- Original Dataset: 8,116 records
-- Duplicate Records Identified: 4,063
-- Cleaned Dataset: 4,053 records
-- Target Variable: Accident Severity
-
-The prediction task uses four accident severity categories:
-
-1. Fatal
-2. Grievous Injury
-3. Minor Injury
-4. No Injury
+10. Flask Web Application Development
+11. Accident Severity Prediction
 
 ## ✨ Key Features
 
-- Interactive accident information form.
-- Machine Learning-based severity prediction.
+- Interactive web-based dashboard.
+- Accident information input form.
+- Machine Learning-based accident severity prediction.
 - Multiple classification algorithms.
-- Data preprocessing and cleaning.
+- Data preprocessing and feature engineering.
 - Prediction result visualization.
-- Class score distribution dashboard.
-- User-friendly Streamlit interface.
+- Class score distribution.
+- User-friendly interface.
+- Flask-based backend integration.
+
+## 🖥️ Application Screenshots
+
+Add your actual project screenshots inside the `screenshots` folder.
+
+### 1. Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Accident Information Form
+
+![Accident Information Form](screenshots/accident-form.png)
+
+### 3. Prediction Result
+
+![Prediction Result](screenshots/prediction-result.png)
 
 ## 📂 Project Structure
 
@@ -92,24 +128,39 @@ The prediction task uses four accident severity categories:
 Road-Accident-Risk-Prediction/
 │
 ├── app.py
+├── requirements.txt
+├── README.md
+│
 ├── data/
 │   ├── raw/
 │   └── processed/
 │
 ├── models/
+│   ├── decision_tree_pipeline.pkl
+│   ├── random_forest_pipeline.pkl
+│   └── logistic_regression_pipeline.pkl
 │
-├── notebooks/
+├── templates/
+│   └── index.html
 │
-├── reports/
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── images/
 │
-├── requirements.txt
-├── README.md
-└── .gitignore
+├── screenshots/
+│   ├── dashboard.png
+│   ├── accident-form.png
+│   └── prediction-result.png
+│
+└── reports/
 ```
 
-*Note: The structure above represents the main project components. Your actual folder structure may differ.*
+*Note: This is an illustrative structure. Update it according to your actual project folders and filenames.*
 
 ## ⚙️ Installation and Setup
+
+Follow these steps to run the project locally.
 
 ### 1. Clone the Repository
 
@@ -117,13 +168,13 @@ Road-Accident-Risk-Prediction/
 git clone https://github.com/ankuthapliyal/Road-Accident-Risk-Prediction.git
 ```
 
-### 2. Navigate to Project Folder
+### 2. Navigate to Project Directory
 
 ```bash
 cd Road-Accident-Risk-Prediction
 ```
 
-### 3. Create Virtual Environment (Optional)
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
@@ -131,33 +182,34 @@ python -m venv venv
 
 ### 4. Activate Virtual Environment
 
-Windows:
+For Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-### 5. Install Dependencies
+### 5. Install Required Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Run the Streamlit Application
+### 6. Run the Flask Application
 
 ```bash
-streamlit run app.py
+python app.py
 ```
 
-The application will open in your browser.
+Open the local URL displayed in your terminal (usually http://127.0.0.1:5000/) in your web browser.
 
 ## 📈 Future Improvements
 
-- Integrate real-time accident data.
-- Improve prediction performance.
-- Add geographical accident risk visualization.
-- Develop an interactive accident hotspot map.
-- Deploy the application online.
+- Integration of real-time accident data.
+- Improved prediction performance.
+- Geographical accident hotspot visualization.
+- Interactive accident risk maps.
+- Deployment on a cloud platform.
+- Integration of additional accident-related features.
 
 ## 👨‍💻 Developer
 
@@ -169,6 +221,10 @@ THDC Institute of Hydropower Engineering & Technology
 
 GitHub: [@ankuthapliyal](https://github.com/ankuthapliyal)
 
+## ⭐ Support
+
+If you find this project useful or interesting, consider giving this repository a star!
+
 ---
 
-⭐ If you find this project interesting, consider giving it a star!
+**Developed with Python, Flask, and Machine Learning.**
