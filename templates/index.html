@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadGuard | AI Accident Analysis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <div class="logo-mark">
+                <span>R</span>
+            </div>
+
+            <div class="logo-content">
+                <h2>ROAD<span>GUARD</span></h2>
+                <p>INTELLIGENT ROAD SAFETY</p>
+            </div>
+        </a>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            <span>AI ENGINE ACTIVE</span>
+        </div>
+
+    </nav>
+
+
+    <main class="main-container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-left">
+
+                <div class="hero-label">
+                    <span class="sparkle">✦</span>
+                    MACHINE LEARNING POWERED
+                </div>
+
+                <h1>
+                    Smarter Roads.<br>
+                    <span>Safer Futures.</span>
+                </h1>
+
+                <p>
+                    Analyse accident-related information with machine
+                    learning and generate an intelligent accident
+                    severity classification.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#analysis" class="hero-button">
+                        Start Analysis <span>↗</span>
+                    </a>
+
+                    <span class="hero-note">
+                        <span class="status-dot"></span>
+                        Random Forest Model
+                    </span>
+                </div>
+
+                <div class="hero-stats">
+
+                    <div class="hero-stat">
+                        <h3>13</h3>
+                        <p>Input Features</p>
+                    </div>
+
+                    <div class="stat-line"></div>
+
+                    <div class="hero-stat">
+                        <h3>04</h3>
+                        <p>Severity Classes</p>
+                    </div>
+
+                    <div class="stat-line"></div>
+
+                    <div class="hero-stat">
+                        <h3>AI</h3>
+                        <p>Prediction Engine</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO VISUAL -->
+
+            <div class="hero-right">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="radar-card">
+
+                    <div class="radar-top">
+                        <div>
+                            <span class="mini-label">SYSTEM OVERVIEW</span>
+                            <h3>Road Intelligence</h3>
+                        </div>
+
+                        <span class="radar-live">LIVE</span>
+                    </div>
+
+                    <div class="radar-visual">
+
+                        <div class="radar-ring ring-one"></div>
+                        <div class="radar-ring ring-two"></div>
+                        <div class="radar-ring ring-three"></div>
+
+                        <div class="radar-cross horizontal"></div>
+                        <div class="radar-cross vertical"></div>
+
+                        <div class="radar-sweep"></div>
+
+                        <div class="radar-center">
+                            <span>✦</span>
+                        </div>
+
+                        <div class="radar-point point-a"></div>
+                        <div class="radar-point point-b"></div>
+                        <div class="radar-point point-c"></div>
+
+                    </div>
+
+                    <div class="radar-footer">
+                        <div>
+                            <span class="mini-label">MODEL TYPE</span>
+                            <strong>Random Forest</strong>
+                        </div>
+
+                        <div>
+                            <span class="mini-label">STATUS</span>
+                            <strong class="active-text">Ready to Analyse</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="floating-card">
+                    <span class="floating-icon">✧</span>
+                    <div>
+                        <strong>Smart Analysis</strong>
+                        <p>Data-driven classification</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYSIS FORM -->
+
+        <section class="analysis-section" id="analysis">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-kicker">PREDICTION WORKSPACE</span>
+                    <h2>Accident Analysis</h2>
+                    <p>
+                        Enter the accident information to generate
+                        a severity classification.
+                    </p>
+                </div>
+
+                <div class="section-number">
+                    <span>01</span>
+                    <small>/ 02</small>
+                </div>
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+            <div class="error-box">
+                <div class="error-icon">!</div>
+                <div>
+                    <strong>Unable to process input</strong>
+                    <p>{{ error }}</p>
+                </div>
+            </div>
+
+            {% endif %}
+
+
+            <form method="POST" action="/" id="predictionForm">
+
+                <div class="form-topbar">
+
+                    <div>
+                        <span class="form-status-dot"></span>
+                        INPUT CONFIGURATION
+                    </div>
+
+                    <span>13 PARAMETERS</span>
+
+                </div>
+
+
+                <!-- FORM GRID -->
+
+                <div class="form-grid">
+
+                    {% for field in fields %}
+
+                    <div class="form-group">
+
+                        <label for="{{ field.name }}">
+
+                            <span class="field-icon">
+
+                                {% if field.name == "Accident_Year" %}
+                                    ▦
+                                {% elif field.name == "Accident_Month" %}
+                                    ▣
+                                {% elif field.name == "Accident_Hour" %}
+                                    ◷
+                                {% elif field.name == "Date_Weekday" %}
+                                    ◈
+                                {% elif field.name == "Accident_Location_A" %}
+                                    ⌖
+                                {% elif field.name == "Accident_Location_A_Chainage_km" %}
+                                    ↗
+                                {% elif field.name == "Accident_Location_A_Chainage_km_RoadSide" %}
+                                    ⇢
+                                {% elif field.name == "Causes_D" %}
+                                    ⚠
+                                {% elif field.name == "Road_Feature_E" %}
+                                    ⌘
+                                {% elif field.name == "Road_Condition_F" %}
+                                    ◉
+                                {% elif field.name == "Weather_Conditions_H" %}
+                                    ☁
+                                {% elif field.name == "Vehicle_Type_Involved_J_V1" %}
+                                    ◧
+                                {% else %}
+                                    ◩
+                                {% endif %}
+
+                            </span>
+
+                            <span>{{ field.label }}</span>
+
+                            <span class="required-star">*</span>
+
+                        </label>
+
+                        {% if field.name == "Accident_Year" %}
+
+                            <div class="input-wrap">
+
+                                <input
+                                    type="number"
+                                    id="{{ field.name }}"
+                                    name="{{ field.name }}"
+                                    min="1900"
+                                    max="2100"
+                                    step="1"
+                                    placeholder="e.g. 2024"
+                                    value="{{ form_values.get(field.name, '') }}"
+                                    required
+                                >
+
+                                <span class="input-unit">YEAR</span>
+
+                            </div>
+
+                        {% elif field.name == "Accident_Location_A_Chainage_km" %}
+
+                            <div class="input-wrap">
+
+                                <input
+                                    type="number"
+                                    id="{{ field.name }}"
+                                    name="{{ field.name }}"
+                                    min="0"
+                                    step="0.1"
+                                    placeholder="e.g. 100"
+                                    value="{{ form_values.get(field.name, '') }}"
+                                    required
+                                >
+
+                                <span class="input-unit">KM</span>
+
+                            </div>
+
+                        {% elif field.type == "number" %}
+
+                            <div class="input-wrap">
+
+                                <input
+                                    type="number"
+                                    id="{{ field.name }}"
+                                    name="{{ field.name }}"
+                                    step="any"
+                                    placeholder="{{ field.placeholder }}"
+                                    value="{{ form_values.get(field.name, '') }}"
+                                    required
+                                >
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="select-wrap">
+
+                                <select
+                                    id="{{ field.name }}"
+                                    name="{{ field.name }}"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select {{ field.label }}
+                                    </option>
+
+                                    {% for option in field.options %}
+
+                                    <option
+                                        value="{{ option.value }}"
+                                        {% if form_values.get(field.name) == option.value %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        {{ option.label }}
+                                    </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                                <span class="select-arrow">⌄</span>
+
+                            </div>
+
+                        {% endif %}
+
+                        <small>{{ field.hint }}</small>
+
+                        </div>
+
+                        {% endfor %}
+                </div>
+
+
+                <!-- FORM BOTTOM -->
+
+                <div class="form-bottom">
+
+                    <div class="form-security">
+                        <span>◆</span>
+                        ML-powered input analysis
+                    </div>
+
+                    <button type="submit" id="predictButton">
+
+                        <span class="button-text">
+                            Analyse Accident
+                        </span>
+
+                        <span class="button-icon">↗</span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- PREDICTION RESULT -->
+
+        {% if prediction %}
+
+        <section class="result-section" id="result">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-kicker">ANALYSIS COMPLETED</span>
+                    <h2>Prediction Report</h2>
+                    <p>Machine learning generated classification result.</p>
+                </div>
+
+                <div class="result-success">
+                    <span>✓</span>
+                    COMPLETE
+                </div>
+
+            </div>
+
+
+            <div class="prediction-card severity-{{ prediction.class }}">
+
+                <div class="prediction-card-header">
+
+                    <span>DETECTED SEVERITY</span>
+
+                    <span class="class-badge">
+                        CLASS 0{{ prediction.class }}
+                    </span>
+
+                </div>
+
+                <div class="prediction-main">
+
+                    <div>
+                        <h1>{{ prediction.label }}</h1>
+
+                        <p>{{ prediction.description }}</p>
+                    </div>
+
+                    <div class="prediction-symbol">
+                        {% if prediction.class == 1 %}
+                            !
+                        {% elif prediction.class == 2 %}
+                            ⚠
+                        {% elif prediction.class == 3 %}
+                            ◈
+                        {% else %}
+                            ✓
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <div class="prediction-footer">
+                    <span>Random Forest Classifier</span>
+                    <span>Prediction generated successfully</span>
+                </div>
+
+            </div>
+
+
+            <!-- SCORE DISTRIBUTION -->
+
+            {% if probabilities %}
+
+            <div class="scores-panel">
+
+                <div class="scores-header">
+                    <div>
+                        <h3>Severity Score Distribution</h3>
+                        <p>Model-estimated scores for each class</p>
+                    </div>
+
+                    <span class="score-label-tag">MODEL SCORES</span>
+                </div>
+
+
+                {% for item in probabilities %}
+
+                <div class="score-item">
+
+                    <div class="score-info">
+
+                        <span>
+                            <span class="score-dot score-dot-{{ item.class }}"></span>
+                            {{ item.label }}
+                        </span>
+
+                        <strong>{{ item.value }}%</strong>
+
+                    </div>
+
+                    <div class="score-track">
+
+                        <div
+                            class="score-fill score-fill-{{ item.class }}"
+                            data-value="{{ item.value }}"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+
+                <div class="score-disclaimer">
+                    These are model-estimated scores, not guaranteed
+                    real-world probabilities or safety assessments.
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="result-actions">
+
+                <button type="button"
+                        class="print-button"
+                        onclick="window.print()">
+                    Print Report
+                </button>
+
+                <a href="#analysis" class="new-prediction">
+                    New Prediction <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- HOW IT WORKS -->
+
+        <section class="how-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-kicker">PROCESS OVERVIEW</span>
+                    <h2>How RoadGuard Works</h2>
+                    <p>Three simple steps to generate an analysis.</p>
+                </div>
+
+            </div>
+
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+
+                    <div class="step-top">
+                        <span class="step-number">01</span>
+                        <span class="step-icon">⌕</span>
+                    </div>
+
+                    <h3>Enter Information</h3>
+
+                    <p>
+                        Provide accident location, road condition,
+                        vehicle and weather information.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <div class="step-top">
+                        <span class="step-number">02</span>
+                        <span class="step-icon">✧</span>
+                    </div>
+
+                    <h3>AI Processing</h3>
+
+                    <p>
+                        The trained Random Forest model processes
+                        the selected accident features.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <div class="step-top">
+                        <span class="step-number">03</span>
+                        <span class="step-icon">▤</span>
+                    </div>
+
+                    <h3>View Prediction</h3>
+
+                    <p>
+                        Get the predicted severity class and
+                        model score distribution.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DISCLAIMER -->
+
+        <section class="disclaimer">
+
+            <div class="disclaimer-mark">!</div>
+
+            <div>
+                <h3>Important Information</h3>
+
+                <p>
+                    This is an educational machine learning prototype.
+                    It classifies the severity of recorded accidents.
+                    It does not predict whether an accident will occur
+                    and must not be used for real-world emergency
+                    or safety decisions.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+            <strong>ROADGUARD</strong>
+            <span> · Road Accident Risk Prediction System</span>
+        </div>
+
+        <p>B.Tech CSE | Machine Learning Project</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Animate severity score bars
+
+        document.querySelectorAll(".score-fill").forEach(function(bar) {
+
+            const value = Number(bar.dataset.value);
+
+            bar.style.width =
+                Math.max(0, Math.min(value, 100)) + "%";
+
+        });
+
+
+        // Loading button state
+
+        const predictionForm =
+            document.getElementById("predictionForm");
+
+        const predictButton =
+            document.getElementById("predictButton");
+
+        if (predictionForm && predictButton) {
+
+            predictionForm.addEventListener("submit", function() {
+
+                if (!predictionForm.checkValidity()) {
+                    return;
+                }
+
+                predictButton.disabled = true;
+
+                predictButton.querySelector(".button-text")
+                    .textContent = "Analysing...";
+
+                predictButton.querySelector(".button-icon")
+                    .textContent = "◌";
+
+            });
+
+        }
+
+
+        // Scroll to result after prediction
+
+        const resultSection =
+            document.getElementById("result");
+
+        if (resultSection) {
+
+            setTimeout(function() {
+
+                resultSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }, 250);
+
+        }
+
+    </script>
+
+</body>
+</html>

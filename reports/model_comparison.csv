@@ -1,0 +1,10 @@
+Model,Accuracy,Balanced Accuracy,Macro F1,Fatal Recall
+random_forest_custom_weights,46.36,41.19,0.4106,20.0
+random_forest_pipeline,44.64,43.82,0.4072,22.86
+random_forest_balanced_pipeline,44.64,43.82,0.4072,22.86
+svm_pipeline,42.91,42.91,0.4001,30.0
+decision_tree_pipeline,38.22,42.33,0.3582,31.43
+knn_pipeline,46.36,35.72,0.3529,1.43
+logistic_regression_balanced,35.76,37.71,0.3331,27.14
+logistic_regression_pipeline,43.77,33.79,0.3288,0.0
+random_forest_unbalanced_pipeline,46.61,33.19,0.3139,0.0

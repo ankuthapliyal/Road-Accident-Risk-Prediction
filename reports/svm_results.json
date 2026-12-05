@@ -1,0 +1,38 @@
+{
+    "model": "SVM",
+    "best_parameters": {
+        "svm__C": 1,
+        "svm__class_weight": "balanced",
+        "svm__gamma": "scale"
+    },
+    "cv_macro_f1": 0.3756376054446349,
+    "accuracy": 0.42909987669543775,
+    "balanced_accuracy": 0.4291287284021055,
+    "macro_f1": 0.4000889689901373,
+    "confusion_matrix": [
+        [
+            21,
+            22,
+            11,
+            16
+        ],
+        [
+            37,
+            128,
+            75,
+            50
+        ],
+        [
+            34,
+            79,
+            112,
+            84
+        ],
+        [
+            10,
+            11,
+            34,
+            87
+        ]
+    ]
+}

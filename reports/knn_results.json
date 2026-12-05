@@ -1,0 +1,38 @@
+{
+    "model": "KNN",
+    "best_parameters": {
+        "knn__n_neighbors": 15,
+        "knn__p": 2,
+        "knn__weights": "uniform"
+    },
+    "cv_macro_f1": 0.3428666424237292,
+    "accuracy": 0.4636251541307028,
+    "balanced_accuracy": 0.3572107513960001,
+    "macro_f1": 0.35292968921197815,
+    "confusion_matrix": [
+        [
+            1,
+            50,
+            17,
+            2
+        ],
+        [
+            2,
+            158,
+            111,
+            19
+        ],
+        [
+            0,
+            110,
+            173,
+            26
+        ],
+        [
+            2,
+            45,
+            51,
+            44
+        ]
+    ]
+}
